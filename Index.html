@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India In-Hand Salary Calculator 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-5">
+    <div class="max-w-md mx-auto bg-white p-8 rounded-xl shadow-md">
+        <h1 class="text-2xl font-bold text-blue-600 mb-4">Salary & Tax Calculator 2026</h1>
+        <p class="text-sm text-gray-500 mb-6">Based on the New Income Tax Act 2025</p>
+        
+        <label class="block mb-2 font-semibold">Annual Gross Salary (₹)</label>
+        <input type="number" id="salary" placeholder="e.g. 1200000" class="w-full p-2 border rounded mb-4">
+        
+        <button onclick="calculate()" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700">Calculate Take-Home</button>
+        
+        <div id="result" class="mt-6 hidden">
+            <div class="p-4 bg-blue-50 rounded-lg">
+                <p class="text-gray-700">Monthly In-Hand: <span id="monthly" class="font-bold text-green-600 text-xl"></span></p>
+                <p class="text-gray-700">Annual Tax: <span id="tax" class="font-bold text-red-600"></span></p>
+            </div>
+            <p class="mt-4 text-xs text-gray-400 text-center uppercase tracking-widest">Advertisement Space</p>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            let salary = document.getElementById('salary').value;
+            if(salary <= 0) return;
+            
+            // Simplified 2026 Logic: Standard Deduction of 75k, then slabs
+            let taxableIncome = Math.max(0, salary - 75000);
+            let tax = 0;
+            
+            if(taxableIncome > 1200000) tax = taxableIncome * 0.15; // Simplified for demo
+            else if(taxableIncome > 700000) tax = taxableIncome * 0.10;
+            
+            let annualTakeHome = salary - tax;
+            let monthly = annualTakeHome / 12;
+            
+            document.getElementById('monthly').innerText = "₹" + Math.round(monthly).toLocaleString('en-IN');
+            document.getElementById('tax').innerText = "₹" + Math.round(tax).toLocaleString('en-IN');
+            document.getElementById('result').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
